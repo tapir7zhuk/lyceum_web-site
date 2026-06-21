@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Люботинський ліцей №2</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#" data-page="home">
+      <img src="Coat of Arms of Ukraine.jpg" alt="Герб України">
+      <span>Ліцей №2</span>
+    </a>
+
+    <nav>
+      <a href="#" data-page="home" class="active">Головна</a>
+      <a href="#" data-page="schedule">Розклад</a>
+      <a href="#" data-page="materials">Навчальні матеріали</a>
+      <a href="#" data-page="about">Про ліцей</a>
+      <a href="#" data-page="structure">Структура закладу</a>
+      <a href="#" data-page="contacts">Контакти</a>
+      <a href="#" data-page="admin" id="adminNav" style="display:none">Панель адміністратора</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-login" id="loginBtn" onclick="openModal('loginModal')">Увійти</button>
+      <div class="user-info" id="userInfo" style="display:none">
+        <span id="userName"></span>
+        <span class="user-role" id="userRole"></span>
+        <button class="btn-logout" onclick="logout()">Вийти</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SIDEBAR (mobile) ===== -->
+<div class="sidebar" id="sidebar">
+  <a href="#" data-page="home">Головна</a>
+  <a href="#" data-page="schedule">Розклад</a>
+  <a href="#" data-page="materials">Навчальні матеріали</a>
+  <a href="#" data-page="about">Про ліцей</a>
+  <a href="#" data-page="structure">Структура закладу</a>
+  <a href="#" data-page="contacts">Контакти</a>
+  <a href="#" data-page="admin" id="adminNavMobile" style="display:none">Панель адміністратора</a>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ===== PAGES ===== -->
+<main>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1400&q=80" alt="Ліцей">
+    </div>
+    <div class="container">
+      <h2 class="section-title">ЛЮБОТИНСЬКИЙ ЛІЦЕЙ №2 ХАРКІВСЬКОЇ ОБЛАСТІ</h2>
+      <div style="background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:28px;">
+        <p style="line-height:1.8;color:var(--gray-text)">
+          Наш ліцей забезпечує всебічний розвиток здобувачів освіти. Ми пропонуємо поглиблене вивчення предметів,
+          сучасні освітні технології та дружню атмосферу. Учні ліцею досягають високих результатів на олімпіадах
+          та конкурсах, активно беруть участь у соціальних та культурних проєктах.
+          Ми пишаємося нашими викладачами та випускниками.
+        </p>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <h2 class="section-title" style="margin-bottom:0;border:none">Останні новини</h2>
+        <div id="newsAdminControls" style="display:none">
+          <button class="btn-primary" onclick="openAddNews()">+ Додати новину</button>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <div class="empty">Завантаження...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="page" id="page-about">
+    <div class="container">
+      <h2 class="section-title">Про ліцей</h2>
+      <div class="about-content">
+        <p><strong>Повна назва закладу:</strong> Люботинський ліцей №2 Люботинської міської ради Харківської області</p>
+        <p><strong>Тип закладу:</strong> заклад загальної середньої освіти І–ІІІ ступенів</p>
+        <p><strong>Підпорядкування:</strong> відділ освіти Люботинської міської ради Харківської області</p>
+        <p><strong>Рік заснування:</strong> 1966 (у статусі ліцею функціонує з 2018 року)</p>
+
+        <img src="https://rada.info/upload/users_files/24334289/d105c363b38f99b81212980e801484bd.jpg" alt="Люботинський ліцей №2">
+
+        <p>
+          Люботинський ліцей №2 Люботинської міської ради Харківської області є сучасним освітнім закладом,
+          який забезпечує здобуття базової та повної загальної середньої освіти відповідно до державних стандартів
+          України. Основна мета діяльності ліцею — формування в учнів високого рівня знань, ключових компетентностей,
+          розвиток особистості, творчого потенціалу та підготовка молоді до подальшої освіти або професійної діяльності.
+        </p>
+        <p>
+          Навчальний заклад активно впроваджує інформаційно-комунікаційні технології у всі напрями своєї роботи.
+          В ліцеї створено сучасне освітнє середовище: обладнано кілька комп'ютерних класів, мультимедійні кабінети,
+          діє локальна комп'ютерна мережа та бездротовий доступ до Інтернету, що забезпечує можливість використання
+          електронних ресурсів під час навчального процесу. У навчанні широко застосовуються цифрові платформи,
+          інтерактивні дошки, проєктори, а також спеціалізоване програмне забезпечення для навчання інформатики,
+          програмування та офісних технологій.
+        </p>
+        <p>
+          У закладі функціонує система електронного документообігу, ведеться облік даних за допомогою інформаційних
+          систем, впроваджено сервіси для дистанційного та змішаного навчання (Google Workspace for Education, Zoom,
+          Classroom тощо). Активно розвивається напрям інформаційної безпеки, адміністрування мережі, обслуговування
+          комп'ютерної техніки та оновлення програмного забезпечення.
+        </p>
+        <p>
+          Педагогічний колектив ліцею — це висококваліфіковані фахівці, які активно впроваджують інноваційні освітні
+          технології, працюють над підвищенням цифрової грамотності учнів і постійно вдосконалюють власну
+          ІТ-компетентність. Завдяки злагодженій роботі вчителів, адміністрації та технічних працівників, ліцей
+          перетворюється на сучасний освітньо-інформаційний центр, відкритий до інновацій та цифрового розвитку.
+        </p>
+        <p>
+          На сьогодні Люботинський ліцей №2 є прикладом сучасного навчального закладу, що поєднує традиції якісної
+          освіти з активним використанням новітніх інформаційних технологій, створюючи умови для розвитку компетентної,
+          технологічно грамотної та соціально відповідальної молоді.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRUCTURE -->
+  <div class="page" id="page-structure">
+    <div class="container">
+      <h2 class="section-title">Структура закладу</h2>
+      <div class="structure-box">
+        <p style="color:var(--gray-text);margin-bottom:16px">Організаційна структура Люботинського ліцею №2:</p>
+        <img src="Structure of the institution.jpg" alt="Структура закладу" style="width:100%;border-radius:var(--radius);box-shadow:var(--shadow)">
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="page" id="page-contacts">
+    <div class="container">
+      <h2 class="section-title">Контакти та важлива інформація</h2>
+      <div class="contacts-grid">
+        <div class="contacts-box">
+          <h3>📞 Контактна інформація</h3>
+          <div class="contact-item"><span class="contact-icon">📱</span><span>(263) 325-50-11</span></div>
+          <div class="contact-item"><span class="contact-icon">📧</span><span>lyceum2@lyubotin.edu.ua</span></div>
+          <div class="contact-item"><span class="contact-icon">📍</span><span>м. Люботин, вул. Шкільна, 1, Харківська область</span></div>
+          <div class="contact-item"><span class="contact-icon">🕐</span><span>Пн–Пт: 8:00–17:00</span></div>
+          <h3 style="margin-top:20px">🌐 Соціальні мережі</h3>
+          <div class="social-links">
+            <a class="social-link" href="#" target="_blank">📘 Facebook</a>
+            <a class="social-link" href="#" target="_blank">📸 Instagram</a>
+            <a class="social-link" href="#" target="_blank">✈️ Telegram-канал</a>
+            <a class="social-link" href="#" target="_blank">▶️ YouTube</a>
+          </div>
+        </div>
+        <div class="contacts-box">
+          <h3>⚠️ Важлива інформація</h3>
+          <div class="info-cards">
+            <div class="info-card">
+              <h4>Прийом документів</h4>
+              <p><strong>Етапи прийому:</strong></p>
+              <ol>
+                <li>Підготовка документів</li>
+                <li>Подача заяви</li>
+                <li>Співбесіда</li>
+                <li>Зарахування</li>
+              </ol>
+              <a class="more-link" href="#">Детальніше →</a>
+            </div>
+            <div class="info-card">
+              <h4>Терміни подачі заяв</h4>
+              <p>Прийом заяв на навчання до <strong>15–21 липня 2024 року.</strong></p>
+              <a class="more-link" href="#">Детальніше →</a>
+            </div>
+            <div class="info-card">
+              <h4>Вступні випробування</h4>
+              <p>Вступні випробування відбудуться у <strong>серпні 2024 року.</strong></p>
+              <a class="more-link" href="#">Детальніше →</a>
+            </div>
+            <div class="info-card">
+              <h4>Зарахування</h4>
+              <p>Результати зарахування будуть оприлюднені не пізніше <strong>30 серпня 2024 року.</strong></p>
+              <a class="more-link" href="#">Детальніше →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="page" id="page-schedule">
+    <div class="container">
+      <h2 class="section-title">Розклад занять</h2>
+
+      <!-- Student view -->
+      <div id="scheduleStudent">
+        <div class="schedule-filters">
+          <select id="classSelect" onchange="fetchSchedule()">
+            <option value="">Оберіть клас</option>
+          </select>
+        </div>
+        <div class="day-tabs">
+          <button class="day-tab active" data-day="1" onclick="setDay(1)">Пн</button>
+          <button class="day-tab" data-day="2" onclick="setDay(2)">Вт</button>
+          <button class="day-tab" data-day="3" onclick="setDay(3)">Ср</button>
+          <button class="day-tab" data-day="4" onclick="setDay(4)">Чт</button>
+          <button class="day-tab" data-day="5" onclick="setDay(5)">Пт</button>
+        </div>
+        <div id="scheduleTableWrapStudent">
+          <div class="empty">Оберіть клас для перегляду розкладу</div>
+        </div>
+      </div>
+
+      <!-- Admin/Teacher view: two tables side by side -->
+      <div id="scheduleAdmin" style="display:none">
+       <div class="schedule-toolbar">
+        <button class="btn-primary" onclick="openModal('uploadScheduleModal')">Завантажити CSV</button>
+        <button class="btn-secondary" onclick="activateSelectedVersion()">Активувати обрану</button>
+        <button class="btn-danger" onclick="deleteSelectedVersions()">Видалити обрані</button>
+        <select id="classSelectAdmin" onchange="filterAdminSchedule()" style="padding:8px 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:0.95rem;background:var(--white)">
+          <option value="">Всі класи</option>
+        </select>
+      </div>
+        <div class="schedule-admin-layout">
+          <div class="schedule-table-panel">
+            <h4>Перегляд розкладу</h4>
+            <div id="scheduleTableWrapAdmin">
+              <div class="empty">Оберіть версію зі списку праворуч</div>
+            </div>
+          </div>
+          <div class="schedule-table-panel">
+            <h4>Версії розкладу</h4>
+            <div class="versions-table-wrap">
+              <table class="schedule-table" id="versionsTable">
+                <thead><tr><th></th><th>Назва</th><th>Дата</th><th>Автор</th><th>Статус</th></tr></thead>
+                <tbody id="versionsTableBody">
+                  <tr><td colspan="5"><div class="empty">Завантаження...</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATERIALS -->
+  <div class="page" id="page-materials">
+    <div class="container">
+      <h2 class="section-title">Навчальні матеріали</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <div class="materials-search" style="flex:1;margin-bottom:0">
+          <input type="text" id="materialSearch" placeholder="Пошук матеріалів..." oninput="filterMaterials()">
+          <select id="materialSectionFilter" onchange="filterMaterials()">
+            <option value="">Всі розділи</option>
+          </select>
+          <button onclick="filterMaterials()">Знайти</button>
+        </div>
+        <div id="materialsAdminControls" style="display:none">
+          <button class="btn-primary" onclick="openAddMaterial('')">+ Додати матеріал</button>
+        </div>
+      </div>
+      <div class="section-list" id="materialsList">
+        <div class="empty">Завантаження...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="page" id="page-admin">
+    <div class="container">
+      <h2 class="section-title">Панель адміністратора</h2>
+      <div class="admin-stats">
+        <div class="stat-card">
+          <div class="stat-num" id="statVisits">—</div>
+          <div class="stat-label">Всього відвідувань</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statStudents">—</div>
+          <div class="stat-label">Учнів</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statTeachers">—</div>
+          <div class="stat-label">Вчителів</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statAdmins">—</div>
+          <div class="stat-label">Адміністраторів</div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Управління користувачами (SQL)</h3>
+        <div class="sql-controls">
+          <button class="btn-primary" onclick="showAllUsers()">Показати всіх користувачів</button>
+          <button class="btn-secondary" onclick="undoSQL()">Undo</button>
+          <button class="btn-secondary" onclick="redoSQL()">Redo</button>
+        </div>
+        <textarea class="sql-area" id="sqlInput" placeholder="Введіть SQL запит... (наприклад: SELECT * FROM users)"></textarea>
+        <button class="btn-primary" onclick="runSQL()">Виконати запит</button>
+        <div id="sqlResult" style="margin-top:16px"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Підвищення ролі користувача</h3>
+        <p style="color:var(--gray-text);margin-bottom:12px;font-size:0.9rem">
+          Тут показані всі зареєстровані користувачі з їх ID. Учень повідомляє вам свій ID — ви знаходите його у списку
+          і призначаєте роль "Вчитель" або іншу.
+        </p>
+        <button class="btn-secondary" onclick="toggleUsersList()">Показати / сховати список користувачів</button>
+        <div id="usersPromoteList" style="margin-top:16px;display:none"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Додати користувача напряму</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group"><label>Логін</label><input type="text" id="newUsername" placeholder="логін"></div>
+          <div class="form-group"><label>Пароль</label><input type="password" id="newPassword" placeholder="пароль"></div>
+          <div class="form-group"><label>Повне імʼя</label><input type="text" id="newFullName" placeholder="Прізвище Імʼя"></div>
+          <div class="form-group"><label>Роль</label>
+            <select id="newRole">
+              <option value="student">Учень</option>
+              <option value="teacher">Вчитель</option>
+              <option value="admin">Адмін</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="registerUser()">Додати користувача</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <strong>Люботинський ліцей №2 Харківської області</strong><br>
+  м. Люботин, вул. Шкільна, 1 · 📱 (263) 325-50-11
+</footer>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Login -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal" style="max-width:400px">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2 style="color:var(--blue);margin-bottom:20px">Вхід до системи</h2>
+    <div class="login-form">
+      <input type="text" id="loginUsername" placeholder="Логін" onkeydown="if(event.key==='Enter')login()">
+      <input type="password" id="loginPassword" placeholder="Пароль" onkeydown="if(event.key==='Enter')login()">
+      <div class="login-error" id="loginError"></div>
+      <button onclick="login()">Увійти</button>
+      <div style="text-align:center;font-size:0.9rem;color:var(--gray-text)">
+        Немає акаунту? <a href="#" onclick="switchToRegister();return false;">Зареєструватися</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Register -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal" style="max-width:400px">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <h2 style="color:var(--blue);margin-bottom:8px">Реєстрація</h2>
+    <p style="color:var(--gray-text);font-size:0.88rem;margin-bottom:16px">
+      Реєстрація створює акаунт учня. Якщо ви вчитель — після реєстрації повідомте адміністрації свій ID
+      для підвищення ролі.
+    </p>
+    <div class="login-form">
+      <input type="text" id="regFullName" placeholder="Прізвище та ім'я">
+      <input type="text" id="regUsername" placeholder="Логін">
+      <input type="password" id="regPassword" placeholder="Пароль">
+      <div class="login-error" id="regError"></div>
+      <button onclick="registerSelf()">Зареєструватися</button>
+      <div style="text-align:center;font-size:0.9rem;color:var(--gray-text)">
+        Вже є акаунт? <a href="#" onclick="switchToLogin();return false;">Увійти</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- News detail -->
+<div class="modal-overlay" id="newsModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('newsModal')">✕</button>
+    <img id="newsModalImg" src="" alt="">
+    <h2 id="newsModalTitle"></h2>
+    <div class="modal-date" id="newsModalDate"></div>
+    <p id="newsModalContent"></p>
+  </div>
+</div>
+
+<!-- Add/Edit news -->
+<div class="modal-overlay" id="addNewsModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addNewsModal')">✕</button>
+    <h2 id="newsModalHeading" style="color:var(--blue);margin-bottom:20px">Додати новину</h2>
+    <div class="form-group">
+      <label>Заголовок</label>
+      <input type="text" id="newsTitleInput" placeholder="Заголовок новини">
+    </div>
+    <div class="form-group">
+      <label>Текст новини</label>
+      <textarea id="newsContentInput" placeholder="Повний текст новини..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Посилання на зображення (URL) або шлях</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="newsImageInput" placeholder="https://... або uploads/photo.jpg" style="flex:1">
+        <label class="btn-secondary" style="cursor:pointer;display:flex;align-items:center;white-space:nowrap">
+          Обрати файл
+          <input type="file" accept="image/*" style="display:none" onchange="handleNewsImagePick(this,'newsImageInput')">
+        </label>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="saveNews()">Зберегти</button>
+  </div>
+</div>
+
+<!-- Upload schedule CSV -->
+<div class="modal-overlay" id="uploadScheduleModal">
+  <div class="modal" style="max-width:480px">
+    <button class="modal-close" onclick="closeModal('uploadScheduleModal')">✕</button>
+    <h2 style="color:var(--blue);margin-bottom:16px">Завантажити розклад (CSV)</h2>
+    <div class="csv-format-hint">
+      Формат файлу (перший рядок — заголовок, ігнорується):<br>
+      <code>Клас,День,№,Предмет,Вчитель,Кабінет,Початок,Кінець,Перерва</code><br><br>
+      День тижня — число 1-5 (1=Пн ... 5=Пт) або назва дня.<br>
+      Назва версії візьметься з імені файлу.
+    </div>
+    <div class="form-group">
+      <label>Оберіть CSV файл</label>
+      <input type="file" id="csvFileInput" accept=".csv">
+    </div>
+    <button class="btn-primary" onclick="uploadScheduleCSV()">Завантажити</button>
+  </div>
+</div>
+
+<!-- Add/Edit material -->
+<div class="modal-overlay" id="addMaterialModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addMaterialModal')">✕</button>
+    <h2 id="materialModalHeading" style="color:var(--blue);margin-bottom:20px">Додати матеріал</h2>
+    <div class="form-group">
+      <label>Назва</label>
+      <input type="text" id="matTitle" placeholder="Назва матеріалу">
+    </div>
+    <div class="form-group">
+      <label>Опис (необов'язково)</label>
+      <input type="text" id="matDesc" placeholder="Короткий опис">
+    </div>
+    <div class="form-group">
+      <label>Розділ</label>
+      <input type="text" id="matSection" placeholder="Математика / Фізика / ...">
+    </div>
+    <div class="form-group">
+      <label>Шлях до файлу або URL</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="matUrl" placeholder="https://... або uploads/file.pdf" style="flex:1">
+        <label class="btn-secondary" style="cursor:pointer;display:flex;align-items:center;white-space:nowrap">
+          Обрати файл
+          <input type="file" style="display:none" onchange="handleMaterialFilePick(this,'matUrl')">
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Тип файлу</label>
+      <select id="matType">
+        <option value="pdf">PDF</option>
+        <option value="doc">Word</option>
+        <option value="xls">Excel</option>
+        <option value="video">Відео</option>
+        <option value="other">Інше</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="saveMaterial()">Зберегти</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="js/main.js"></script>
+<script>
+function updateAdminUI() {
+  const isAdmin = currentUser?.role === 'admin';
+  const isTeacher = currentUser?.role === 'teacher';
+  const canEdit = isAdmin || isTeacher;
+
+  const newsCtrl = document.getElementById('newsAdminControls');
+  const matCtrl = document.getElementById('materialsAdminControls');
+  const schedStudent = document.getElementById('scheduleStudent');
+  const schedAdmin = document.getElementById('scheduleAdmin');
+  if (newsCtrl) newsCtrl.style.display = canEdit ? '' : 'none';
+  if (matCtrl) matCtrl.style.display = canEdit ? '' : 'none';
+  if (schedStudent) schedStudent.style.display = canEdit ? 'none' : '';
+  if (schedAdmin) schedAdmin.style.display = canEdit ? '' : 'none';
+}
+
+async function registerUser() {
+  const username = document.getElementById('newUsername').value.trim();
+  const password = document.getElementById('newPassword').value;
+  const full_name = document.getElementById('newFullName').value.trim();
+  const role = document.getElementById('newRole').value;
+  if (!username || !password || !full_name) { showToast('Заповніть всі поля', true); return; }
+  try {
+    const res = await fetch(`${API}/auth/register`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ username, password, full_name, role }) });
+    if (!res.ok) throw new Error();
+    showToast('Користувача додано!');
+    document.getElementById('newUsername').value = '';
+    document.getElementById('newPassword').value = '';
+    document.getElementById('newFullName').value = '';
+    loadAdminStats();
+  } catch { showToast('Помилка. Можливо логін вже зайнятий', true); }
+}
+</script>
+</body>
+</html>
